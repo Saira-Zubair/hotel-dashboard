@@ -45,6 +45,22 @@ h2 {margin-top:3rem !important;}
 [data-testid="stMetricValue"] {font-family:'Cormorant Garamond',Georgia,serif; font-size:2.4rem; color:#1F1E1C;}
 .footer {border-top:1px solid #E4E0D8; color:#6F6A61; text-align:center; font-size:.8rem; padding:2rem 0; margin-top:4rem;}
 html, [data-testid="stMain"] {scroll-behavior:smooth;}
+@media (max-width: 640px) {
+  .block-container {padding:3.5rem 1rem 2rem;}
+  .nav {gap:.9rem; padding-bottom:.7rem;}
+  .nav b {width:100%; font-size:1.2rem;}
+  .nav a {font-size:.62rem; letter-spacing:.08em;}
+  .hero {padding:1.2rem 0 .6rem;}
+  .hero h1 {font-size:1.7rem !important;}
+  .hero p {font-size:.85rem; margin-top:.4rem;}
+  h2 {font-size:1.35rem !important; margin-top:.8rem !important;}
+  [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {flex-wrap:nowrap !important; gap:.6rem;}
+  [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div {min-width:0 !important;}
+  [data-testid="stMetric"] {padding:.4rem 0;}
+  [data-testid="stMetricLabel"] p {font-size:.55rem; letter-spacing:.06em;}
+  [data-testid="stMetricValue"] {font-size:1.35rem;}
+  .footer {margin-top:1.5rem;}
+}
 </style>
 <div class="nav"><b>StayInsights</b><a href="#overview" target="_self">Overview</a><a href="#trends" target="_self">Trends</a><a href="#guests" target="_self">Guests</a><a href="#prices" target="_self">Prices</a><a href="#relationships" target="_self">Relationships</a></div>
 <div class="hero" id="overview"><h1>The story behind every stay</h1>
