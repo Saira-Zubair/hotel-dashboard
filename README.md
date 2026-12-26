@@ -23,4 +23,4 @@
 - Longer lead time goes with more cancellations: 10% (up to 11 days) vs 38% (over 125 days).
 
 ## Deployment
-Live link: (https://saira-hotel-dashboard.streamlit.app/)
+Live link: (https://hotel-bookingdashboard.streamlit.app/)
