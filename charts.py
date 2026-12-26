@@ -5,8 +5,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
 
-COLORS = ["#2563EB", "#0F172A", "#93C5FD", "#64748B", "#1E40AF", "#CBD5E1"]
-sns.set_theme(style="white", palette=COLORS, font_scale=1.05)
+COLORS = ["#8C7355", "#2F3E46", "#A3A895", "#C9B8A0", "#6B705C", "#D8D3C8"]
+sns.set_theme(style="white", palette=COLORS, rc={
+    "figure.facecolor": "#FAF9F6", "axes.facecolor": "#FAF9F6", "savefig.facecolor": "#FAF9F6",
+    "axes.edgecolor": "#CFC8BB", "text.color": "#2B2A28", "axes.labelcolor": "#6F6A61",
+    "xtick.color": "#6F6A61", "ytick.color": "#6F6A61", "axes.titlesize": 13, "axes.titlepad": 16})
 
 
 def _fig(title, xlabel="", ylabel=""):
@@ -27,8 +30,9 @@ def pie(df):
     top = counts.head(5)
     if len(counts) > 5:
         top.loc["Other"] = counts.iloc[5:].sum()
-    wedges, *_ = ax.pie(top, autopct="%1.0f%%", colors=COLORS, pctdistance=0.8)
-    ax.legend(wedges, top.index, loc="center left", bbox_to_anchor=(1, 0.5))
+    wedges, _ = ax.pie(top, colors=COLORS, startangle=90, wedgeprops={"width": 0.38, "edgecolor": "#FAF9F6"})
+    labels = [f"{name}  {value / top.sum():.0%}" for name, value in top.items()]
+    ax.legend(wedges, labels, frameon=False, loc="center left", bbox_to_anchor=(1, 0.5))
     return _done(fig)
 
 
@@ -73,7 +77,7 @@ def heatmap(df):
     num = num.loc[:, num.nunique() > 1]
     fig, ax = plt.subplots(figsize=(12, 8))
     corr = num.corr()
-    sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool), 1), cmap="RdBu",
+    sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool), 1), cmap=sns.diverging_palette(200, 40, s=40, as_cmap=True),
                 center=0, annot=True, fmt=".1f", annot_kws={"size": 7}, ax=ax)
     ax.set(title="Correlation between numerical columns", xlabel="Feature", ylabel="Feature")
     return _done(fig)
