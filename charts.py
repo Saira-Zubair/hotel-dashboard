@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
 
-COLORS = ["#0F6E78", "#E0A030", "#7A9E7E", "#8C5A7C", "#4F6D9A", "#B5654A"]
-sns.set_theme(style="whitegrid", palette=COLORS, font_scale=1.05)
+COLORS = ["#2563EB", "#0F172A", "#93C5FD", "#64748B", "#1E40AF", "#CBD5E1"]
+sns.set_theme(style="white", palette=COLORS, font_scale=1.05)
 
 
 def _fig(title, xlabel="", ylabel=""):
@@ -16,6 +16,7 @@ def _fig(title, xlabel="", ylabel=""):
 
 
 def _done(fig):
+    sns.despine(fig=fig)
     fig.tight_layout()
     return fig
 
@@ -72,7 +73,7 @@ def heatmap(df):
     num = num.loc[:, num.nunique() > 1]
     fig, ax = plt.subplots(figsize=(12, 8))
     corr = num.corr()
-    sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool), 1), cmap="BrBG",
+    sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool), 1), cmap="RdBu",
                 center=0, annot=True, fmt=".1f", annot_kws={"size": 7}, ax=ax)
     ax.set(title="Correlation between numerical columns", xlabel="Feature", ylabel="Feature")
     return _done(fig)
