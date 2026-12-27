@@ -13,7 +13,7 @@ sns.set_theme(style="white", palette=COLORS, rc={
 
 
 def _fig(title, xlabel="", ylabel=""):
-    fig, ax = plt.subplots(figsize=(7, 4.6))
+    fig, ax = plt.subplots(figsize=(6, 3.8))
     ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
     return fig, ax
 
@@ -75,7 +75,7 @@ def box(df):
 def heatmap(df):
     num = df.select_dtypes("number")
     num = num.loc[:, num.nunique() > 1]
-    fig, ax = plt.subplots(figsize=(12, 8))
+    fig, ax = plt.subplots(figsize=(14, 6))
     corr = num.corr()
     sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool), 1), cmap=sns.diverging_palette(200, 40, s=40, as_cmap=True),
                 center=0, annot=True, fmt=".1f", annot_kws={"size": 7}, ax=ax)

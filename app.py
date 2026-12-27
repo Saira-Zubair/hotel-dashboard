@@ -26,45 +26,23 @@ def show(chart, data):
 
 df = get_data()
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap');
-.stApp, [data-testid="stHeader"] {background:#FAF9F6; color:#2B2A28;}
-[data-testid="stSidebar"] {background:#F3F1EC; border-right:1px solid #E4E0D8;}
-.stApp p, .stApp label, .nav a {font-family:'Inter',sans-serif;}
-.stApp h1, .stApp h2, .stApp h3, .nav b {font-family:'Cormorant Garamond',Georgia,serif !important; font-weight:500 !important; color:#1F1E1C !important;}
-.block-container {max-width:1140px; padding-top:4rem;}
-.nav {display:flex; flex-wrap:wrap; gap:2.2rem; align-items:baseline; padding-bottom:1.1rem; border-bottom:1px solid #E4E0D8;}
-.nav b {margin-right:auto; font-size:1.5rem;}
-.nav a {color:#6F6A61 !important; text-decoration:none; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;}
-.nav a:hover {color:#8C7355 !important;}
-.hero {padding:4.5rem 0 3rem;}
-.hero h1 {font-size:3.2rem; margin:0; padding:0;}
-.hero p {color:#6F6A61; font-weight:300; font-size:1.05rem; margin-top:1rem;}
-h2 {margin-top:3rem !important;}
-[data-testid="stMetric"] {border-top:1px solid #CFC8BB; padding:1rem 0 1.4rem;}
-[data-testid="stMetricLabel"] p {font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:#6F6A61;}
-[data-testid="stMetricValue"] {font-family:'Cormorant Garamond',Georgia,serif; font-size:2.4rem; color:#1F1E1C;}
-.footer {border-top:1px solid #E4E0D8; color:#6F6A61; text-align:center; font-size:.8rem; padding:2rem 0; margin-top:4rem;}
-html, [data-testid="stMain"] {scroll-behavior:smooth;}
-@media (max-width: 640px) {
-  .block-container {padding:3.5rem 1rem 2rem;}
-  .nav {gap:.9rem; padding-bottom:.7rem;}
-  .nav b {width:100%; font-size:1.2rem;}
-  .nav a {font-size:.62rem; letter-spacing:.08em;}
-  .hero {padding:1.2rem 0 .6rem;}
-  .hero h1 {font-size:1.7rem !important;}
-  .hero p {font-size:.85rem; margin-top:.4rem;}
-  h2 {font-size:1.35rem !important; margin-top:.8rem !important;}
-  [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {flex-wrap:nowrap !important; gap:.6rem;}
+.stApp, [data-testid="stHeader"] {background:#EFEDE8; color:#2B2A28;}
+[data-testid="stSidebar"] {background:#232B30;}
+[data-testid="stSidebar"] h2, [data-testid="stSidebar"] label p {color:#F3F1EC !important;}
+.block-container {max-width:100%; padding:4rem 1.2rem 1rem;}
+[data-testid="stSidebar"] button[kind="headerNoPadding"], [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] * {color:#F3F1EC !important;}
+.top {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem;}
+.top b {font-size:1.35rem; color:#1F1E1C;} .top span {color:#6F6A61; font-size:.85rem;}
+[data-testid="stMetric"], [class*="st-key-card"] {background:#FAF9F6; border:1px solid #DDD8CE; border-radius:10px; padding:.6rem .8rem;}
+[data-testid="stMetricLabel"] p {font-size:.75rem; color:#6F6A61;}
+[data-testid="stMetricValue"] {font-size:1.5rem; color:#1F1E1C;}
+@media (max-width:640px) {
+  [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {flex-wrap:nowrap !important; gap:.4rem;}
   [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div {min-width:0 !important;}
-  [data-testid="stMetric"] {padding:.4rem 0;}
-  [data-testid="stMetricLabel"] p {font-size:.55rem; letter-spacing:.06em;}
-  [data-testid="stMetricValue"] {font-size:1.35rem;}
-  .footer {margin-top:1.5rem;}
+  [data-testid="stMetric"] {padding:.4rem;} [data-testid="stMetricValue"] {font-size:1.1rem;}
 }
 </style>
-<div class="nav"><b>StayInsights</b><a href="#overview" target="_self">Overview</a><a href="#trends" target="_self">Trends</a><a href="#guests" target="_self">Guests</a><a href="#prices" target="_self">Prices</a><a href="#relationships" target="_self">Relationships</a></div>
-<div class="hero" id="overview"><h1>The story behind every stay</h1>
-<p>Bookings, prices and cancellations for a city hotel and a resort hotel in Portugal.</p></div>""",
+<div class="top"><b>Hotel Booking Dashboard</b><span>City and resort hotel, Portugal</span></div>""",
             unsafe_allow_html=True)
 
 # Changing the number in each key resets every widget.
@@ -107,31 +85,22 @@ kpis = [("Bookings", f"{len(data):,}"),
         ("Lowest rate", f"€{data['adr'].min():.0f}"),
         ("Cancel rate", f"{data['is_canceled'].mean():.1%}"),
         ("Avg nights", f"{data['total_nights'].mean():.1f}")]
-for start in (0, 3):
-    for col, (label, value) in zip(st.columns(3), kpis[start:start + 3]):
-        col.metric(label, value)
+for col, (label, value) in zip(st.columns(6), kpis):
+    col.metric(label, value)
 
-sections = {
-    "Trends over time": [charts.line, charts.area],
-    "Who books": [charts.pie, charts.count, charts.bar, charts.histogram],
-    "Prices and stays": [charts.scatter, charts.box, charts.violin],
-}
-info = [("trends", "How bookings and revenue change over time."),
-        ("guests", "Who books, through which channel and how early."),
-        ("prices", "What guests pay and how long they stay.")]
-for (title, items), (anchor, text) in zip(sections.items(), info):
-    st.header(title, anchor=anchor, divider=False)
-    st.write(text)
-    cols = st.columns(2)
-    for i, chart in enumerate(items):
-        with cols[i % 2].container():
-            show(chart, data)
+def card(chart, key):
+    with st.container(key=f"card_{key}"):
+        show(chart, data)
 
-st.header("Relationships", anchor="relationships", divider=False)
-st.write("How the numerical columns move together.")
-with st.container():
-    show(charts.heatmap, data)
+
+grid = [charts.line, charts.area, charts.pie,
+        charts.bar, charts.count, charts.histogram,
+        charts.scatter, charts.box, charts.violin]
+for start in range(0, len(grid), 3):
+    for i, col in enumerate(st.columns(3)):
+        with col:
+            card(grid[start + i], start + i)
+
+card(charts.heatmap, "heatmap")
 with st.expander("View filtered data (first 500 rows)"):
     st.dataframe(data.head(500))
-st.markdown('<div class="footer">StayInsights · Data: Hotel Booking Demand (Antonio, Almeida and Nunes, 2019), CC BY 4.0</div>',
-            unsafe_allow_html=True)
